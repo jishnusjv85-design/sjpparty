@@ -48,3 +48,4 @@ The Worker requires a secret ADMIN_ACCOUNT containing one JSON object with user,
 - [Pexels 3184360](https://www.pexels.com/photo/3184360/)
 - [Pexels 1181690](https://www.pexels.com/photo/1181690/)
 - [Pexels 267885](https://www.pexels.com/photo/267885/)
+- [Pexels community meal photograph](https://www.pexels.com/photo/6995247/)

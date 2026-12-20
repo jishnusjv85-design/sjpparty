@@ -1,3 +1,4 @@
+import SocialService from "./SocialService";
 import Login from "./Login";
 const pictures = [
   264636, 3184165, 1595104, 106399, 4386466, 8106674, 266896, 3768131, 585419,
@@ -107,7 +108,7 @@ function App() {
       { threshold: 0.06 },
     );
     document
-      .querySelectorAll(".students,article,aside")
+      .querySelectorAll(".students,article,aside,.communityIntro,.serviceAreas")
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [cat, saved, stars, ml]);
@@ -214,6 +215,7 @@ function App() {
             </span>
           </button>
           <nav>
+            <a href="#social-service">{t("Social Service|സാമൂഹ്യ സേവനം")}</a>
             <button onClick={() => browse(false)}>
               {t("Schemes|പദ്ധതികൾ")}
             </button>
@@ -327,6 +329,7 @@ function App() {
           </a>
         </aside>
       </main>
+      <SocialService t={t} />
       <a
         className="wa"
         href="https://wa.me/918075005115"
@@ -361,6 +364,7 @@ function App() {
             <div>
               <strong>{t("Quick links|പ്രധാന ലിങ്കുകൾ")}</strong>
               <a href="#employment">{t("Employment Program|തൊഴിൽ പദ്ധതി")}</a>
+              <a href="#social-service">{t("Social Service|സാമൂഹ്യ സേവനം")}</a>
               <a href="#students">
                 {t("Student Welfare Program|വിദ്യാർത്ഥി ക്ഷേമ പദ്ധതി")}
               </a>

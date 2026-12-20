@@ -7,7 +7,7 @@ export default function Login({ t }) {
     [error, fail] = useState("");
   const [totals, setTotals] = useState(null);
   useEffect(() => {
-    if (!open || stage !== null) return;
+    if (import.meta.env.SJPP_OFFLINE || !open || stage !== null) return;
     let live = true;
     request("admin-summary", {})
       .then((r) => {
@@ -101,7 +101,13 @@ export default function Login({ t }) {
               ×
             </button>
           </div>
-          {totals ? (
+          {import.meta.env.SJPP_OFFLINE ? (
+            <p>
+              {t(
+                "Login is currently unavailable on this site. Please try again later.|ഈ സൈറ്റിൽ ഇപ്പോൾ ലോഗിൻ ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.",
+              )}
+            </p>
+          ) : totals ? (
             <div>
               {Object.entries({
                 total: "Total registrations|ആകെ രജിസ്ട്രേഷനുകൾ",

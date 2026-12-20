@@ -100,7 +100,15 @@ export function Employment({ t, Dialog }) {
           close={t("Close|അടയ്ക്കുക")}
           onClose={() => set(null)}
         >
-          <Registration mode={mode} t={t} />
+          {import.meta.env.SJPP_OFFLINE ? (
+            <p>
+              {t(
+                "Registration and status checks are currently unavailable on this site. Please try again later.|ഈ സൈറ്റിൽ ഇപ്പോൾ രജിസ്ട്രേഷനും അപേക്ഷയുടെ നില പരിശോധിക്കാനുള്ള സൗകര്യവും ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.",
+              )}
+            </p>
+          ) : (
+            <Registration mode={mode} t={t} />
+          )}
         </Dialog>
       )}
     </>

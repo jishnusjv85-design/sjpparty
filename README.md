@@ -25,3 +25,12 @@ Local development and preview use temporary in-memory SQLite and file storage th
 Edit src/data.js to update guides. Each entry contains category digits, title, summary, official host and path, eligibility, and application steps. Separate English and Malayalam text with a vertical bar. Append new entries to preserve existing bookmark indices. Verify links and eligibility with the responsible agencies before publication.
 
 Hero photograph from [Pexels](https://www.pexels.com/photo/1205651/).
+- [Pexels 264636](https://www.pexels.com/photo/264636/)
+- [Pexels 3184165](https://www.pexels.com/photo/3184165/)
+- [Pexels 1595104](https://www.pexels.com/photo/1595104/)
+- [Pexels 106399](https://www.pexels.com/photo/106399/)
+- [Pexels 4386466](https://www.pexels.com/photo/4386466/)
+- [Pexels 8106674](https://www.pexels.com/photo/8106674/)
+- [Pexels 266896](https://www.pexels.com/photo/266896/)
+- [Pexels 3768131](https://www.pexels.com/photo/3768131/)
+- [Pexels 585419](https://www.pexels.com/photo/585419/)

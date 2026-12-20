@@ -1,3 +1,7 @@
+import Login from "./Login";
+const pictures = [
+  264636, 3184165, 1595104, 106399, 4386466, 8106674, 266896, 3768131, 585419,
+];
 import { Employment } from "./Employment";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -154,6 +158,12 @@ function App() {
         return "";
       return (
         <article key={i}>
+          <img
+            className="schemePhoto"
+            src={"/" + pictures[i] + ".jpg"}
+            alt=""
+            loading="lazy"
+          />
           <div className="row">
             {badge(i)}
             <button
@@ -214,6 +224,7 @@ function App() {
               </button>
             ))}
           </div>
+          <Login t={t} />
         </header>
       </div>
       <Employment t={t} Dialog={Dialog} />
@@ -291,7 +302,9 @@ function App() {
       <footer>
         <div className="wrap">
           <b>
-            {t("Sadharan Janatha Parivar Party · Kerala|സാധാരണ ജനതാ പരിവാർ പാർട്ടി · കേരളം")}
+            {t(
+              "Sadharan Janatha Parivar Party · Kerala|സാധാരണ ജനതാ പരിവാർ പാർട്ടി · കേരളം",
+            )}
           </b>
           <p>{notice()}</p>
         </div>
@@ -329,7 +342,9 @@ function App() {
             </>
           ) : (
             <>
-              <h2>{t("Sadharan Janatha Parivar Party|സാധാരണ ജനതാ പരിവാർ പാർട്ടി")}</h2>
+              <h2>
+                {t("Sadharan Janatha Parivar Party|സാധാരണ ജനതാ പരിവാർ പാർട്ടി")}
+              </h2>
               <p>
                 {t(
                   "SJPP Kerala is independent of other political parties. We explain central government schemes in Malayalam and English. This is a party initiative, not a government portal. Bookmarks stay in your browser.|എസ്‌ജെപിപി കേരളം മറ്റ് രാഷ്ട്രീയ പാർട്ടികളിൽ നിന്ന് സ്വതന്ത്രമാണ്. കേന്ദ്ര പദ്ധതികൾ മലയാളത്തിലും ഇംഗ്ലീഷിലും വിശദീകരിക്കുന്ന ഈ പാർട്ടി സംരംഭം സർക്കാർ പോർട്ടൽ അല്ല. ബുക്ക്മാർക്കുകൾ നിങ്ങളുടെ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കുന്നു.",

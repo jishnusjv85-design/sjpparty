@@ -60,6 +60,16 @@ const r = await post("register", {
 assert.equal(r.status, 201);
 assert.equal(files.size, 1);
 const data = await r.json();
+assert.equal(
+  (await post("login", { id: data.id, email: "wrong@example.org" })).status,
+  401,
+);
+assert.deepEqual(
+  await (
+    await post("login", { id: data.id.toLowerCase(), email: sample.email })
+  ).json(),
+  { stage: 0 },
+);
 assert.deepEqual(await (await post("status", { id: data.id })).json(), data);
 const row = db.prepare("select * from registrations").get();
 assert.equal(row.email, "test@example.org");

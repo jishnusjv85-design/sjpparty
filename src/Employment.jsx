@@ -39,7 +39,7 @@ const label = "EMPLOYMENT PROGRAM|തൊഴിൽ പദ്ധതി";
 const register = "Register Now|ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക";
 const status = "Check status|നില പരിശോധിക്കുക";
 const idLabel = "Registration ID|രജിസ്ട്രേഷൻ ഐഡി";
-async function request(path, data, signal) {
+export async function request(path, data, signal) {
   const isForm = data instanceof FormData;
   const r = await fetch("/api/" + path, {
     method: "POST",
@@ -63,9 +63,13 @@ export function Employment({ t, Dialog }) {
           <div className="intro">
             <div className="eyebrow">{t(label)}</div>
             <h1>
-              {t("Register Today.|ഇന്ന് രജിസ്റ്റർ ചെയ്യൂ.")}
+              <span className="saffron">
+                {t("Register Today.|ഇന്ന് രജിസ്റ്റർ ചെയ്യൂ.")}
+              </span>
               <br />
-              {t("Build Your Career|തൊഴിൽജീവിതം കെട്ടിപ്പടുക്കൂ")}{" "}
+              <span className="white">
+                {t("Build Your Career|തൊഴിൽജീവിതം കെട്ടിപ്പടുക്കൂ")}
+              </span>{" "}
               <em>{t("in Kerala.|കേരളത്തിൽ.")}</em>
             </h1>
             <p>

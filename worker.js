@@ -12,6 +12,21 @@ export async function api(req, env, path) {
   if (Number(req.headers.get("Content-Length")) > 2200000)
     return json({ error: "resume" }, 413);
   const db = env.DB;
+  if (path === "/api/login") {
+    const raw = await req.json();
+    const { email } = normalize(raw);
+    const id = String(raw.id || "")
+      .trim()
+      .toUpperCase();
+    const row =
+      emailOK(email) &&
+      /^SJP-[A-F0-9]{32}$/.test(id) &&
+      (await db
+        .prepare("SELECT stage FROM registrations WHERE id=? AND email=?")
+        .bind(id, email)
+        .first());
+    return row ? json({ stage: row.stage }) : json({ error: "invalid" }, 401);
+  }
   if (path === "/api/status") {
     const { id } = await req.json();
     if (typeof id !== "string" || !/^SJP-[A-F0-9]{32}$/.test(id))

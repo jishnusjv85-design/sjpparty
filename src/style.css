@@ -594,3 +594,148 @@ summary {
     font-size: 39px;
   }
 }
+.intro h1 .saffron {
+  color: #ce5b00;
+}
+.intro h1 .white {
+  display: table;
+  color: white;
+  background: #152f57;
+  padding: 0.03em 0.16em 0.1em;
+  border-radius: 6px;
+  margin: 0.06em 0;
+}
+.intro h1 em {
+  color: #138808;
+}
+article {
+  overflow: hidden;
+  padding: 0;
+}
+article .schemePhoto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.15;
+  object-fit: cover;
+}
+article > :is(.row, h3, p, .link) {
+  margin-inline: 22px;
+}
+article > .row {
+  margin-top: 18px;
+}
+article > .link {
+  margin-bottom: 20px;
+}
+article > h3 {
+  margin-top: 12px;
+}
+header {
+  position: relative;
+  z-index: 5;
+}
+.login > .primary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 12px 16px;
+  font-size: 15px;
+}
+.loginPanel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  width: min(350px, 100%);
+  background: #fff;
+  border: 1px solid #d3dfd7;
+  box-shadow: 0 14px 48px #142c2630;
+  padding: 22px;
+  border-radius: 16px;
+  max-height: 75dvh;
+  overflow: auto;
+}
+.loginPanel h3 {
+  margin: 0;
+}
+.loginPanel hr {
+  border: 0;
+  border-top: 1px solid #dce6df;
+  margin: 18px 0;
+}
+@media (max-width: 1150px) {
+  header {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+  header nav {
+    order: 4;
+    width: 100%;
+    justify-content: center;
+    gap: 24px;
+  }
+  .lang {
+    margin-left: auto;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  header .brand,
+  :lang(ml) header .brand {
+    max-width: 100%;
+  }
+  header .login {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  header .lang {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  header nav {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 10px;
+    justify-content: start;
+    flex-wrap: wrap;
+  }
+  header .login > .primary {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  header nav svg {
+    display: none;
+  }
+}
+@media (max-width: 490px) {
+  header nav {
+    grid-column: 1/-1;
+    grid-row: 3;
+    justify-content: space-between;
+  }
+  .brand {
+    grid-row: 1/3;
+    grid-column: 1;
+  }
+  .login > .primary {
+    padding: 7px 10px;
+  }
+  .lang {
+    padding: 2px;
+  }
+}
+.intro h1 .saffron {
+  color: #ff9933;
+  background: #152f57;
+  padding: 0.04em 0.16em 0.09em;
+  display: inline-block;
+  border-radius: 6px;
+}
+.intro h1 .saffron + br {
+  display: none;
+}

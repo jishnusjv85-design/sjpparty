@@ -69,7 +69,7 @@ export function Employment({ t, Dialog }) {
               <span className="saffron">{t("No Degree?|ഡിഗ്രിയില്ലേ?")}</span>
               <br />
               <span className="white">{t("No Problem.|സാരമില്ല.")}</span>{" "}
-              <em>{t("Find Your Fit.|ചേരുന്ന ജോലി തേടാം.")}</em>
+              <em>{t("Find Your Job.|ചേരുന്ന ജോലി തേടാം.")}</em>
             </h1>
             <p>
               {t(

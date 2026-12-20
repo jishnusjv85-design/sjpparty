@@ -20,18 +20,7 @@ const icon = (d) => (
     <path d={d} />
   </svg>
 );
-const mark = icon("M6 3h12v18l-6-4-6 4Z"),
-  paths = [
-    "",
-    "M2 8l10-5 10 5H2m3 3v7m5-7v7m4-7v7m5-7v7M2 21h20",
-    "M9 8a4 4 0 1 1 8 0 4 4 0 1 1-8 0M5 21a8 8 0 0 1 16 0M6 5a4 4 0 0 0 0 7M2 19q0-3 4-4",
-    "M12 22v-8Q2 15 2 6q10 0 10 8Q12 3 22 3q0 10-10 11M6 22h12",
-    "M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7",
-    "M12 21L3 12C-2 4 7 1 12 7c5-6 14-3 9 5ZM8 12h8m-4-4v8",
-    "M2 9l10-5 10 5-10 5ZM6 12v5q6 5 12 0v-5M22 9v8",
-    "M12 2l9 4q0 12-9 16Q3 18 3 6ZM8 12l3 3 5-6",
-  ];
-
+const mark = icon("M6 3h12v18l-6-4-6 4Z");
 function Dialog({ label, close, children, onClose }) {
   const ref = useRef();
   useEffect(() => {
@@ -101,6 +90,27 @@ function App() {
   function about() {
     setDetail("about");
   }
+  useEffect(() => {
+    if (
+      !window.IntersectionObserver ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            entry.target.classList.add("entered");
+            observer.unobserve(entry.target);
+          }
+      },
+      { threshold: 0.06 },
+    );
+    document
+      .querySelectorAll(".students,article,aside")
+      .forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [cat, saved, stars, ml]);
   function badge(i) {
     let k = data[i][0][0],
       c = [
@@ -115,7 +125,6 @@ function App() {
       ][k].split(" ");
     return (
       <span className="badge" style={{ "--c": "#" + c[0], "--b": "#" + c[1] }}>
-        {icon(paths[k])}
         {t(categories[k])}
       </span>
     );
@@ -179,7 +188,7 @@ function App() {
           <h3>{t(d[1])}</h3>
           <p>{t(d[2])}</p>
           <button className="link" onClick={() => setDetail(i)}>
-            {t("View guide|വിശദാംശങ്ങൾ")} →
+            {t("View guide|വിശദാംശങ്ങൾ")}
           </button>
         </article>
       );
@@ -236,13 +245,13 @@ function App() {
       >
         <img src="/classroom.jpg" alt="" loading="lazy" />
         <div>
-          <div className="eyebrow">{t("SJPP KERALA|എസ്‌ജെപിപി കേരളം")}</div>
+          <div className="eyebrow">{t("SJPP Kerala|എസ്‌ജെപിപി കേരളം")}</div>
           <h2 id="student-title">
             {t("Student Welfare Program|വിദ്യാർത്ഥി ക്ഷേമ പദ്ധതി")}
           </h2>
           <p>
             {t(
-              "For students aged 10–18. This program is separate from employment registration.|10 മുതൽ 18 വയസ്സുവരെയുള്ള വിദ്യാർത്ഥികൾക്കുള്ള പദ്ധതിയാണിത്. ഇതിന് തൊഴിൽ പദ്ധതിയിൽ രജിസ്റ്റർ ചെയ്യേണ്ടതില്ല.",
+              "For students aged 10 to 18. This program is separate from employment registration.|10 മുതൽ 18 വയസ്സുവരെയുള്ള വിദ്യാർത്ഥികൾക്കുള്ള പദ്ധതിയാണിത്. ഇതിന് തൊഴിൽ പദ്ധതിയിൽ രജിസ്റ്റർ ചെയ്യേണ്ടതില്ല.",
             )}
           </p>
         </div>
@@ -262,7 +271,7 @@ function App() {
             rel="noopener"
             href="https://www.myscheme.gov.in/"
           >
-            {t("All schemes on myScheme|myScheme ൽ എല്ലാ പദ്ധതികളും")} ↗
+            {t("All schemes on myScheme|myScheme ൽ എല്ലാ പദ്ധതികളും")}
           </a>
         </div>
         <div className="chips">
@@ -294,7 +303,7 @@ function App() {
                     )}
               </p>
               <button className="link" onClick={() => browse(false)}>
-                {t("Show all guides|എല്ലാം കാണുക")} →
+                {t("Show all guides|എല്ലാം കാണുക")}
               </button>
             </div>
           )}
@@ -314,7 +323,7 @@ function App() {
             rel="noopener"
             href="https://www.myscheme.gov.in/find-scheme"
           >
-            {t("Find schemes for me|എനിക്ക് യോജിച്ച പദ്ധതികൾ")} ↗
+            {t("Find schemes for me|എനിക്ക് യോജിച്ച പദ്ധതികൾ")}
           </a>
         </aside>
       </main>
@@ -344,7 +353,7 @@ function App() {
             <div>
               <strong>
                 {t(
-                  "Sadharan Janatha Parivar Party · Kerala|സാധാരണ ജനതാ പരിവാർ പാർട്ടി · കേരളം",
+                  "Sadharan Janatha Parivar Party, Kerala|സാധാരണ ജനതാ പരിവാർ പാർട്ടി, കേരളം",
                 )}
               </strong>
               <p>{notice()}</p>
@@ -369,7 +378,8 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WhatsApp ↗<br />
+                WhatsApp
+                <br />
                 +91 80750 05115
               </a>
               <button onClick={() => setPolicy(true)}>
@@ -382,7 +392,7 @@ function App() {
               © {new Date().getFullYear()} SJPP Kerala.{" "}
               {t("All rights reserved.|എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.")}
             </span>
-            <a href="#top">{t("Back to top|മുകളിലേക്ക്")} ↑</a>
+            <a href="#top">{t("Back to top|മുകളിലേക്ക്")}</a>
           </div>
         </div>
       </footer>
@@ -398,7 +408,7 @@ function App() {
       )}
       {detail !== null && (
         <Dialog
-          label={d ? badge(detail) : "SJPP · Kerala"}
+          label={d ? badge(detail) : "SJPP, Kerala"}
           close={t("Close|അടയ്ക്കുക")}
           onClose={() => setDetail(null)}
         >
@@ -422,7 +432,7 @@ function App() {
                 rel="noopener"
                 href={"https://" + d[3]}
               >
-                {t("Official website|ഔദ്യോഗിക വെബ്സൈറ്റ്")} ↗
+                {t("Official website|ഔദ്യോഗിക വെബ്സൈറ്റ്")}
               </a>
               <p>{d[3].split("/")[0]}</p>
               <small>{notice()}</small>

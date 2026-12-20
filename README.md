@@ -43,3 +43,8 @@ Vercel runs npm run build:vercel and publishes dist. The API function needs SJPP
 ## Admin
 
 The Worker requires a secret ADMIN_ACCOUNT containing one JSON object with user, email and verifier fields. Keep it outside the repository. Apply both SQL migrations in order on a new database. Sign in with the configured username or email and password. The admin view shows aggregate counts only.
+- [Pexels 7973205](https://www.pexels.com/photo/7973205/)
+- [Pexels 4489702](https://www.pexels.com/photo/4489702/)
+- [Pexels 3184360](https://www.pexels.com/photo/3184360/)
+- [Pexels 1181690](https://www.pexels.com/photo/1181690/)
+- [Pexels 267885](https://www.pexels.com/photo/267885/)

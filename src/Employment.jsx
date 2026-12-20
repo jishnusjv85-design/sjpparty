@@ -1,3 +1,4 @@
+import PhotoRotator from "./PhotoRotator";
 import React, { useEffect, useState, useRef } from "react";
 import {
   districts,
@@ -38,7 +39,7 @@ const errors = {
 };
 export const policy =
   "Registration is free. Support depends on eligibility and does not guarantee a job. SJPP Kerala stores your details and optional resume for profile review, skill matching and placement support. Your email and phone are checked for duplicates. Keep your registration ID private.|രജിസ്ട്രേഷൻ സൗജന്യമാണ്. സഹായം യോഗ്യതയ്ക്ക് വിധേയമാണ്. ജോലി ഉറപ്പില്ല. പ്രൊഫൈൽ പരിശോധനയ്ക്കും അനുയോജ്യമായ ജോലി കണ്ടെത്താനുള്ള സഹായത്തിനുമായി എസ്‌ജെപിപി കേരളം വിവരങ്ങളും നൽകിയ റെസ്യൂമെയും സൂക്ഷിക്കുന്നു. ഇമെയിലും ഫോണും മുമ്പ് ഉപയോഗിച്ചിട്ടുണ്ടോ എന്ന് പരിശോധിക്കും. ഐഡി രഹസ്യമായി സൂക്ഷിക്കുക.";
-const label = "EMPLOYMENT PROGRAM · 18+|തൊഴിൽ പദ്ധതി · 18+";
+const label = "SJPP Kerala Employment Program|എസ്‌ജെപിപി കേരള തൊഴിൽ പദ്ധതി";
 const register = "Register for Free|സൗജന്യമായി രജിസ്റ്റർ ചെയ്യൂ";
 const status = "Check status|നില പരിശോധിക്കുക";
 const idLabel = "Registration ID|രജിസ്ട്രേഷൻ ഐഡി";
@@ -73,12 +74,12 @@ export function Employment({ t, Dialog }) {
             </h1>
             <p>
               {t(
-                "Still studying or looking for your first job? Anyone 18+ can register. No formal education or experience required. SJPP Kerala offers career guidance based on your skills, interests and qualifications, with the goal of helping you find work within 6 to 12 months.|പഠിക്കുകയാണോ? ആദ്യ ജോലി തേടുകയാണോ? 18 വയസ്സ് തികഞ്ഞ ആർക്കും രജിസ്റ്റർ ചെയ്യാം. ഔപചാരിക വിദ്യാഭ്യാസമോ പ്രവൃത്തിപരിചയമോ നിർബന്ധമില്ല. നിങ്ങളുടെ കഴിവും താൽപര്യവും യോഗ്യതയും അനുസരിച്ച് മാർഗനിർദേശം നൽകി 6 മുതൽ 12 മാസത്തിനുള്ളിൽ ജോലി കണ്ടെത്താൻ സഹായിക്കുകയാണ് എസ്‌ജെപിപി കേരളയുടെ ലക്ഷ്യം.",
+                "Anyone aged 18 or older can register, even if you’re still studying or have never had a job. Tell us what you can do and what you’d like to learn. We’ll help you look for work that fits your skills and interests.|18 വയസ്സ് തികഞ്ഞ ആർക്കും രജിസ്റ്റർ ചെയ്യാം. പഠനം തുടരുന്നവർക്കും ആദ്യമായി ജോലി തേടുന്നവർക്കും സ്വാഗതം. നിങ്ങൾക്ക് എന്തൊക്കെ ചെയ്യാനറിയാം, എന്താണ് പഠിക്കാൻ ആഗ്രഹം എന്ന് പറയൂ. അതിനൊത്ത ജോലി കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കാം.",
               )}
             </p>
             <div className="actions">
               <button className="primary" onClick={() => set("register")}>
-                {t(register)} →
+                {t(register)}
               </button>
               <button className="link" onClick={() => set("status")}>
                 {t(
@@ -88,10 +89,11 @@ export function Employment({ t, Dialog }) {
             </div>
             <small>
               {t(
-                "Program terms apply. Placement is not guaranteed.|പദ്ധതി നിബന്ധനകൾ ബാധകമാണ്. ജോലി ഉറപ്പുനൽകുന്നില്ല.",
+                "We aim to help you find work in 6 to 12 months. Placement isn’t guaranteed.|6 മുതൽ 12 മാസത്തിനുള്ളിൽ ജോലി കണ്ടെത്താൻ സഹായിക്കുകയാണ് ലക്ഷ്യം. ജോലി ഉറപ്പുനൽകുന്നില്ല.",
               )}
             </small>
           </div>
+          <PhotoRotator t={t} blocked={!!mode} />
         </div>
       </section>
       {mode && (

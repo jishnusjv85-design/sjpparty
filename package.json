@@ -9,6 +9,9 @@
     "build:vercel": "vite build --config vite.vercel.js"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/noto-sans-malayalam": "^5.3.1",
+    "@fontsource/dm-serif-display": "^5.3.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

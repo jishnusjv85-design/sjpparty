@@ -6,6 +6,13 @@ const photos = [
   [1181690, "A professional at her desk|ഓഫീസിൽ ജോലി ചെയ്യുന്ന യുവതി"],
   [267885, "Graduates celebrating|ബിരുദം നേടിയവരുടെ ആഘോഷം"],
 ];
+const captions = [
+  "From campus to work|ക്യാമ്പസിൽ നിന്ന് ജോലിയിലേക്ക്",
+  "Skilled trades|സാങ്കേതിക ജോലികൾ",
+  "Working together|ടീം വർക്ക്",
+  "Office careers|ഓഫീസ് ജോലികൾ",
+  "After graduation|ബിരുദത്തിന് ശേഷം",
+];
 export default function PhotoRotator({ t, blocked }) {
   const [index, show] = useState(0);
   const [paused, pause] = useState(
@@ -29,16 +36,26 @@ export default function PhotoRotator({ t, blocked }) {
       role="region"
       aria-label={t("Career photos|തൊഴിൽ ചിത്രങ്ങൾ")}
     >
-      {photos.map(([id, alt], i) => (
-        <img
-          key={id}
-          className={i === index ? "current" : ""}
-          src={"/" + id + ".jpg"}
-          alt={t(alt)}
-          aria-hidden={i !== index}
-          fetchPriority={i === 0 ? "high" : "low"}
-        />
-      ))}
+      <div className="prints">
+        <div className="print">
+          <div className="exposure">
+            {photos.map(([id, alt], i) => (
+              <img
+                key={id}
+                className={i === index ? "current" : ""}
+                src={"/" + id + ".jpg"}
+                alt={t(alt)}
+                aria-hidden={i !== index}
+                fetchPriority={i === 0 ? "high" : "low"}
+              />
+            ))}
+          </div>
+          <div className="caption">
+            <span key={index}>{t(captions[index])}</span>
+            <small>{String(index + 1).padStart(2, "0")} / 05</small>
+          </div>
+        </div>
+      </div>
       <div className="photoControls">
         <button
           aria-label={t("Previous photo|മുമ്പത്തെ ചിത്രം")}
@@ -46,7 +63,18 @@ export default function PhotoRotator({ t, blocked }) {
         >
           ‹
         </button>
-        <span>{String(index + 1).padStart(2, "0")} / 05</span>
+        <div className="negatives">
+          {photos.map(([id, alt], i) => (
+            <button
+              key={id}
+              aria-label={t(alt)}
+              title={t(captions[i])}
+              aria-pressed={index === i}
+              onClick={() => show(i)}
+              style={{ backgroundImage: "url(/" + id + ".jpg)" }}
+            />
+          ))}
+        </div>
         <button
           aria-label={t("Next photo|അടുത്ത ചിത്രം")}
           onClick={() => show((index + 1) % 5)}

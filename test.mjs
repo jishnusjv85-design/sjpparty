@@ -155,3 +155,28 @@ for (const email of ["owner", "OWNER@example.org"]) {
   assert.equal((await adminReq("summary", cookie)).status, 401);
 }
 console.log("PASS admin aliases, access control and logout");
+const { districts, invalid } = await import("./src/validation.js");
+assert.equal(new Set(districts).size, 14);
+for (const district of districts)
+  assert.equal(
+    await invalid({ ...sample, district: district.split("|")[0] }),
+    undefined,
+  );
+for (const [field, value] of Object.entries({
+  district: "Unknown",
+  email: "test@",
+  phone: "123",
+  dob: "2001-02-29",
+  agree: "no",
+}))
+  assert.equal(await invalid({ ...sample, [field]: value }), field);
+const { data: guides } = await import("./src/data.js");
+for (const [categories, title, description, host, ...steps] of guides) {
+  assert.ok(host.includes("."));
+  assert.ok(steps.length >= 4);
+  for (const text of [title, description, ...steps]) {
+    const [en, ml] = text.split("|");
+    assert.ok(en.length > 0 && /[\u0D00-\u0D7F]/.test(ml), en);
+  }
+}
+console.log("PASS district list, form validation and bilingual guide content");

@@ -247,15 +247,32 @@ function App() {
       >
         <img src="/classroom.jpg" alt="" loading="lazy" />
         <div>
-          <div className="eyebrow">{t("SJPP Kerala|എസ്‌ജെപിപി കേരളം")}</div>
+          <div className="eyebrow">{t("Ages 10 to 18|10 മുതൽ 18 വയസ്സ്")}</div>
           <h2 id="student-title">
             {t("Student Welfare Program|വിദ്യാർത്ഥി ക്ഷേമ പദ്ധതി")}
           </h2>
           <p>
             {t(
-              "For students aged 10 to 18. This program is separate from employment registration.|10 മുതൽ 18 വയസ്സുവരെയുള്ള വിദ്യാർത്ഥികൾക്കുള്ള പദ്ധതിയാണിത്. ഇതിന് തൊഴിൽ പദ്ധതിയിൽ രജിസ്റ്റർ ചെയ്യേണ്ടതില്ല.",
+              "Students and parents can contact SJPP Kerala about the programme. No employment registration is needed.|പദ്ധതിയെക്കുറിച്ച് വിദ്യാർത്ഥികൾക്കും രക്ഷിതാക്കൾക്കും എസ്‌ജെപിപി കേരളയുമായി ബന്ധപ്പെടാം. തൊഴിൽ പദ്ധതിയിൽ രജിസ്റ്റർ ചെയ്യേണ്ടതില്ല.",
             )}
           </p>
+          <a
+            className="link studentEnquiry"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={
+              "https://wa.me/918075005115?text=" +
+              encodeURIComponent(
+                t(
+                  "Hello, could you tell me about the Student Welfare Program?|വിദ്യാർത്ഥി ക്ഷേമ പദ്ധതിയെക്കുറിച്ച് അറിയാൻ ആഗ്രഹിക്കുന്നു.",
+                ),
+              )
+            }
+          >
+            {t(
+              "Ask about student welfare|വിദ്യാർത്ഥി ക്ഷേമ പദ്ധതിയെക്കുറിച്ച് അന്വേഷിക്കുക",
+            )}
+          </a>
         </div>
       </section>
       <main className="wrap" id="guides">
@@ -439,6 +456,40 @@ function App() {
                 {t("Official website|ഔദ്യോഗിക വെബ്സൈറ്റ്")}
               </a>
               <p>{d[3].split("/")[0]}</p>
+              <div className="moreSources">
+                {detail === 3 && (
+                  <a
+                    className="link"
+                    href="https://pmaymis.gov.in/PMAYMIS2_2024/PDF/UserManual/BeneficairyApplication_for_SoP_27_12_24.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t(
+                      "Official application manual (PDF)|ഔദ്യോഗിക അപേക്ഷാ സഹായി (PDF)",
+                    )}
+                  </a>
+                )}
+                {detail === 0 && (
+                  <a
+                    className="link"
+                    href="https://www.jansamarth.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t("JanSamarth loan portal|ജൻസമർഥ് വായ്പാ പോർട്ടൽ")}
+                  </a>
+                )}
+                <a
+                  className="link"
+                  href="https://www.myscheme.gov.in/find-scheme"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t(
+                    "Check eligibility on myScheme|myScheme വഴി യോഗ്യത പരിശോധിക്കുക",
+                  )}
+                </a>
+              </div>
               <small>{notice()}</small>
             </>
           ) : (

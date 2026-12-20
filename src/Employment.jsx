@@ -74,7 +74,7 @@ export function Employment({ t, Dialog }) {
             </h1>
             <p>
               {t(
-                "Anyone aged 18 or older can register, even if you’re still studying or have never had a job. Tell us what you can do and what you’d like to learn. We’ll help you look for work that fits your skills and interests.|18 വയസ്സ് തികഞ്ഞ ആർക്കും രജിസ്റ്റർ ചെയ്യാം. പഠനം തുടരുന്നവർക്കും ആദ്യമായി ജോലി തേടുന്നവർക്കും സ്വാഗതം. നിങ്ങൾക്ക് എന്തൊക്കെ ചെയ്യാനറിയാം, എന്താണ് പഠിക്കാൻ ആഗ്രഹം എന്ന് പറയൂ. അതിനൊത്ത ജോലി കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കാം.",
+                "Still studying? Looking for your first job? If you’re 18 or older, tell us what you can do. We’ll help you explore jobs that fit your skills and interests. No formal education or experience required.|18 വയസ്സ് തികഞ്ഞ ആർക്കും രജിസ്റ്റർ ചെയ്യാം. പഠനം തുടരുന്നവർക്കും ആദ്യമായി ജോലി തേടുന്നവർക്കും സ്വാഗതം. ഔപചാരിക വിദ്യാഭ്യാസമോ പ്രവൃത്തിപരിചയമോ നിർബന്ധമില്ല. നിങ്ങളുടെ കഴിവിനും താൽപര്യത്തിനും ചേരുന്ന ജോലി കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കാം.",
               )}
             </p>
             <div className="actions">
@@ -103,11 +103,33 @@ export function Employment({ t, Dialog }) {
           onClose={() => set(null)}
         >
           {import.meta.env.SJPP_OFFLINE ? (
-            <p>
-              {t(
-                "Registration and status checks are currently unavailable on this site. Please try again later.|ഈ സൈറ്റിൽ ഇപ്പോൾ രജിസ്ട്രേഷനും അപേക്ഷയുടെ നില പരിശോധിക്കാനുള്ള സൗകര്യവും ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.",
-              )}
-            </p>
+            <>
+              <p>
+                {t(
+                  "Registration and status checks are currently unavailable on this site. Please try again later.|ഈ സൈറ്റിൽ ഇപ്പോൾ രജിസ്ട്രേഷനും അപേക്ഷയുടെ നില പരിശോധിക്കാനുള്ള സൗകര്യവും ലഭ്യമല്ല. പിന്നീട് ശ്രമിക്കുക.",
+                )}
+              </p>
+              <a
+                href={
+                  "https://wa.me/918075005115?text=" +
+                  encodeURIComponent(
+                    t(
+                      "Hello SJPP Kerala, how can I join the employment program?|എസ്‌ജെപിപി കേരള തൊഴിൽ പദ്ധതിയിൽ എങ്ങനെ ചേരാം?",
+                    ),
+                  )
+                }
+                className="primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("Ask about registration on WhatsApp|വാട്സ്ആപ്പിൽ അന്വേഷിക്കുക")}
+              </a>
+              <p>
+                {t(
+                  "Please don’t send your registration ID, résumé or identity documents over chat.|രജിസ്ട്രേഷൻ ഐഡി, റെസ്യൂമെ, തിരിച്ചറിയൽ രേഖകൾ എന്നിവ ചാറ്റിൽ അയക്കരുത്.",
+                )}
+              </p>
+            </>
           ) : (
             <Registration mode={mode} t={t} />
           )}

@@ -1,3 +1,4 @@
+import { Employment } from "./Employment";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { data, categories } from "./data";
@@ -116,7 +117,7 @@ function App() {
   }
   function notice() {
     return t(
-      "Independent information service. SJP does not process applications or guarantee approval. Confirm current rules with the official provider. Never share an OTP or PIN with anyone.|സ്വതന്ത്ര വിവരസേവനം. എസ്‌ജെപി അപേക്ഷകൾ സ്വീകരിക്കുകയോ അംഗീകാരം ഉറപ്പ് നൽകുകയോ ചെയ്യുന്നില്ല. നിലവിലെ വ്യവസ്ഥകൾ ഔദ്യോഗികമായി ഉറപ്പാക്കുക. ഒടിപിയോ പിൻ നമ്പറോ ആരോടും പറയരുത്.",
+      "Independent information service. SJP does not process government scheme applications or guarantee approval. Confirm current rules with the official provider. Never share an OTP or PIN with anyone.|സ്വതന്ത്ര വിവരസേവനം. എസ്‌ജെപി സർക്കാർ പദ്ധതികളുടെ അപേക്ഷകൾ സ്വീകരിക്കുകയോ അംഗീകാരം ഉറപ്പ് നൽകുകയോ ചെയ്യുന്നില്ല. നിലവിലെ വ്യവസ്ഥകൾ ഔദ്യോഗികമായി ഉറപ്പാക്കുക. ഒടിപിയോ പിൻ നമ്പറോ ആരോടും പറയരുത്.",
     );
   }
 
@@ -215,58 +216,7 @@ function App() {
           </div>
         </header>
       </div>
-      <section className="hero">
-        <div className="wrap">
-          <div className="intro">
-            <div className="eyebrow">
-              {t("SJP KERALA • SCHEME GUIDE|എസ്‌ജെപി കേരളം • പദ്ധതി സഹായി")}
-            </div>
-            <h1>
-              {ml ? (
-                <>
-                  കേരളത്തിനായുള്ള
-                  <br />
-                  <em>കേന്ദ്ര പദ്ധതികൾ</em>
-                </>
-              ) : (
-                <>
-                  Central Government
-                  <br />
-                  Schemes for <em>Kerala</em>
-                </>
-              )}
-            </h1>
-            <p>
-              {t(
-                "Find benefits you may qualify for, see what documents you need and learn how to apply, step by step.|നിങ്ങൾക്ക് ലഭിക്കാവുന്ന ആനുകൂല്യങ്ങളും ആവശ്യമായ രേഖകളും അറിയാം. അപേക്ഷിക്കേണ്ട വിധം ഓരോ ഘട്ടമായി പഠിക്കാം.",
-              )}
-            </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                jump();
-              }}
-            >
-              {icon("M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6")}
-              <input
-                type="search"
-                id="query"
-                aria-label={t("Search schemes|തിരയുക")}
-                placeholder={t(
-                  "Search for loans, housing, scholarships…|വായ്പ, വീട്, സ്കോളർഷിപ്പ്…",
-                )}
-                value={q}
-                onChange={(e) => {
-                  setQ(e.target.value);
-                  setSaved(false);
-                  setCat(0);
-                }}
-              />
-              <button>{t("Search|തിരയുക")}</button>
-            </form>
-          </div>
-        </div>
-      </section>
+      <Employment t={t} Dialog={Dialog} />
       <main className="wrap" id="guides">
         <div className="row">
           <h2>

@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-Publish the generated dist directory on a static host. The repository does not automatically deploy to sjpparty.com.
+Local development and preview use temporary in-memory SQLite and file storage that reset on restart. Use test data only. For production deploy dist/server/index.js as a Worker with D1 binding DB and private R2 binding BUCKET. Apply drizzle/0000_employment.sql before accepting registrations. Static hosting alone cannot handle submissions. Email and phone verification are not connected. Staff must update registrations.stage from 0 through 3 after each actual milestone.
 
 ## Content
 

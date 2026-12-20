@@ -35,3 +35,11 @@ Hero photograph from [Pexels](https://www.pexels.com/photo/1205651/).
 - [Pexels 3768131](https://www.pexels.com/photo/3768131/)
 - [Pexels 585419](https://www.pexels.com/photo/585419/)
 - [Pexels classroom photograph](https://www.pexels.com/photo/5905445/)
+
+## Vercel
+
+Vercel runs npm run build:vercel and publishes dist. The API function needs SJPP_API_ORIGIN set to the HTTPS origin of a reachable deployment of the Worker. A sign-in protected preview URL cannot serve as that origin. Redeploy after changing settings. No applicant data is sent to an unconfigured backend.
+
+## Admin
+
+The Worker requires a secret ADMIN_ACCOUNT containing one JSON object with user, email and verifier fields. Keep it outside the repository. Apply both SQL migrations in order on a new database. Sign in with the configured username or email and password. The admin view shows aggregate counts only.

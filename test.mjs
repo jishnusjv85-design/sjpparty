@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import worker from "./dist/server/index.js";
 const db = new DatabaseSync(":memory:");
 db.exec(fs.readFileSync("drizzle/0000_employment.sql", "utf8"));
+db.exec(fs.readFileSync("drizzle/0001_admin.sql", "utf8"));
 const files = new Map();
 const env = {
   DB: {
@@ -113,3 +114,44 @@ assert.equal(
 console.log(
   "PASS validation, files, normalization, uniqueness, registration and status",
 );
+const { pbkdf2Sync, randomBytes } = await import("node:crypto");
+const salt = randomBytes(16).toString("hex"),
+  pass = randomBytes(20).toString("hex");
+let hash = Buffer.from(pass);
+for (let i = 0; i < 6; i++)
+  hash = pbkdf2Sync(hash, salt + i, 100000, 32, "sha256");
+env.ADMIN_ACCOUNT = JSON.stringify({
+  user: "owner",
+  email: "owner@example.org",
+  verifier: salt + ":" + hash.toString("hex"),
+});
+const adminReq = (action, cookie = "") =>
+  worker.fetch(
+    new Request("https://test.local/api/admin-" + action, {
+      method: "POST",
+      headers: { "X-SJP": "1", cookie },
+      body: "{}",
+    }),
+    env,
+  );
+assert.equal((await adminReq("summary")).status, 401);
+assert.equal(
+  (await post("admin-login", { email: "other", id: pass })).status,
+  401,
+);
+assert.equal(
+  (await post("admin-login", { email: "owner", id: "wrong" })).status,
+  401,
+);
+for (const email of ["owner", "OWNER@example.org"]) {
+  const res = await post("admin-login", { email, id: pass });
+  assert.equal(res.status, 200);
+  const cookie = res.headers.get("set-cookie").split(";")[0];
+  assert.equal(
+    (await (await adminReq("summary", cookie)).json()).totals.total,
+    1,
+  );
+  await adminReq("logout", cookie);
+  assert.equal((await adminReq("summary", cookie)).status, 401);
+}
+console.log("PASS admin aliases, access control and logout");

@@ -5,6 +5,7 @@ import { api } from "./worker.js";
 function local(server) {
   const db = new DatabaseSync(":memory:");
   db.exec(fs.readFileSync("drizzle/0000_employment.sql", "utf8"));
+  db.exec(fs.readFileSync("drizzle/0001_admin.sql", "utf8"));
   const files = new Map();
   const env = {
     DB: {

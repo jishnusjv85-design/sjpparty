@@ -1,3 +1,4 @@
+import { admin } from "./admin.js";
 import { normalize, invalid, emailOK, phoneOK } from "./src/validation.js";
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -12,6 +13,7 @@ export async function api(req, env, path) {
   if (Number(req.headers.get("Content-Length")) > 2200000)
     return json({ error: "resume" }, 413);
   const db = env.DB;
+  if (path.startsWith("/api/admin-")) return admin(req, env, path);
   if (path === "/api/login") {
     const raw = await req.json();
     const { email } = normalize(raw);

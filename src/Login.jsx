@@ -5,6 +5,21 @@ export default function Login({ t }) {
     [stage, signIn] = useState(null),
     [busy, wait] = useState(false),
     [error, fail] = useState("");
+  const [totals, setTotals] = useState(null);
+  useEffect(() => {
+    if (!open || stage !== null) return;
+    let live = true;
+    request("admin-summary", {})
+      .then((r) => {
+        if (live) setTotals(r.totals);
+      })
+      .catch(() => {
+        if (live) setTotals(null);
+      });
+    return () => {
+      live = false;
+    };
+  }, [open, stage]);
   const box = useRef(),
     trigger = useRef();
   useEffect(() => {
@@ -32,13 +47,18 @@ export default function Login({ t }) {
     wait(true);
     fail("");
     try {
-      const response = await request("login", data);
-      signIn(response.stage);
+      const applicant =
+        /^SJP-[0-9A-F]{32}$/i.test(data.id.trim()) && data.email.includes("@");
+      const response = await request(applicant ? "login" : "admin-login", data);
+      if (response.totals) setTotals(response.totals);
+      else signIn(response.stage);
     } catch (e) {
       fail(
-        e.message === "invalid"
-          ? "Check your email and registration ID.|ഇമെയിലും രജിസ്ട്രേഷൻ ഐഡിയും പരിശോധിക്കുക."
-          : "Unable to sign in. Try again.|ലോഗിൻ ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+        e.message === "limit"
+          ? "Too many attempts. Try again in 10 minutes.|ശ്രമങ്ങൾ കൂടുതലായി. 10 മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക."
+          : e.message === "invalid"
+            ? "Check your login details.|ലോഗിൻ വിവരങ്ങൾ പരിശോധിക്കുക."
+            : "Unable to sign in. Try again.|ലോഗിൻ ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
       );
     } finally {
       wait(false);
@@ -63,12 +83,16 @@ export default function Login({ t }) {
           <circle cx="12" cy="7" r="4" />
           <path d="M4 21v-2a8 6 0 0 1 16 0v2" />
         </svg>
-        {stage === null ? action : t("My status|എന്റെ നില")}
+        {totals
+          ? t("Admin|അഡ്മിൻ")
+          : stage === null
+            ? action
+            : t("My status|എന്റെ നില")}
       </button>
       {open && (
         <div className="loginPanel">
           <div className="row">
-            <h3>{t("Applicant login|അപേക്ഷക ലോഗിൻ")}</h3>
+            <h3>{totals ? t("Admin overview|അഡ്മിൻ വിവരങ്ങൾ") : action}</h3>
             <button
               className="close"
               aria-label={t("Close|അടയ്ക്കുക")}
@@ -77,28 +101,64 @@ export default function Login({ t }) {
               ×
             </button>
           </div>
-          {stage === null ? (
+          {totals ? (
+            <div>
+              {Object.entries({
+                total: "Total registrations|ആകെ രജിസ്ട്രേഷനുകൾ",
+                registered: "Registered|രജിസ്റ്റർ ചെയ്തു",
+                review: "Profile review|പ്രൊഫൈൽ പരിശോധന",
+                matching: "Skill matching|കഴിവുകൾക്ക് അനുയോജ്യമായ ജോലി",
+                support: "Placement support|ജോലിക്കുള്ള സഹായം",
+              }).map(([key, label]) => (
+                <p className="row" key={key}>
+                  {t(label)}
+                  <strong>{totals[key]}</strong>
+                </p>
+              ))}
+              <button
+                className="link"
+                disabled={busy}
+                onClick={async () => {
+                  wait(true);
+                  try {
+                    await request("admin-logout", {});
+                    setTotals(null);
+                    fail("");
+                  } catch {
+                    fail("Logout failed. Retry.|വീണ്ടും ശ്രമിക്കുക.");
+                  } finally {
+                    wait(false);
+                  }
+                }}
+              >
+                {t("Log out|ലോഗൗട്ട്")}
+              </button>
+              {error && <p role="alert">{t(error)}</p>}
+            </div>
+          ) : stage === null ? (
             <form className="application" onSubmit={login}>
               <label className="wide">
-                {t("Registered email|രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ")}
+                {t("Email or admin username|ഇമെയിൽ അല്ലെങ്കിൽ അഡ്മിൻ ഉപയോക്തൃനാമം")}
                 <input
                   autoFocus
                   required
-                  type="email"
+                  type="text"
                   name="email"
                   autoComplete="username"
                   maxLength={254}
                 />
               </label>
               <label className="wide">
-                {t("Registration ID|രജിസ്ട്രേഷൻ ഐഡി")}
+                {t(
+                  "Registration ID or admin password|രജിസ്ട്രേഷൻ ഐഡി അല്ലെങ്കിൽ അഡ്മിൻ പാസ്‌വേഡ്",
+                )}
                 <input
                   required
                   type="password"
                   name="id"
                   autoComplete="current-password"
-                  placeholder="SJP-…"
-                  maxLength={50}
+
+                  maxLength={256}
                 />
               </label>
               {error && (

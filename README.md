@@ -1,4 +1,4 @@
-# Sadharan Janatha Party Kerala
+# Sadharan Janatha Parivar Party Kerala
 
 A bilingual React and Vite guide to selected central government schemes for Kerala residents. Language choice and bookmarks stay in the visitor's browser.
 
@@ -23,3 +23,5 @@ Local development and preview use temporary in-memory SQLite and file storage th
 ## Content
 
 Edit src/data.js to update guides. Each entry contains category digits, title, summary, official host and path, eligibility, and application steps. Separate English and Malayalam text with a vertical bar. Append new entries to preserve existing bookmark indices. Verify links and eligibility with the responsible agencies before publication.
+
+Hero photograph from [Pexels](https://www.pexels.com/photo/1205651/).

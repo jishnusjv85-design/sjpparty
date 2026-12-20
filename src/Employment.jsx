@@ -70,7 +70,7 @@ export function Employment({ t, Dialog }) {
             </h1>
             <p>
               {t(
-                "Join the SJP Kerala Employment Program. Register once, get career guidance and job placement support within 6 months.|എസ്‌ജെപി കേരള തൊഴിൽ പദ്ധതിയിൽ ചേരൂ. ഒരിക്കൽ രജിസ്റ്റർ ചെയ്യൂ, 6 മാസത്തിനുള്ളിൽ കരിയർ മാർഗനിർദേശവും ജോലി കണ്ടെത്താനുള്ള സഹായവും നേടൂ.",
+                "Join the SJPP Kerala Employment Program. Register once, get career guidance and job placement support within 6 months.|എസ്‌ജെപിപി കേരള തൊഴിൽ പദ്ധതിയിൽ ചേരൂ. ഒരിക്കൽ രജിസ്റ്റർ ചെയ്യൂ, 6 മാസത്തിനുള്ളിൽ കരിയർ മാർഗനിർദേശവും ജോലി കണ്ടെത്താനുള്ള സഹായവും നേടൂ.",
               )}
             </p>
             <div className="points">
@@ -297,7 +297,7 @@ function Registration({ mode, t }) {
               </summary>
               <p>
                 {t(
-                  "Registration is free. Support depends on eligibility and does not guarantee a job. SJP Kerala stores your details and optional resume for profile review, skill matching and placement support. Your email and phone are checked for duplicates. Keep your registration ID private.|രജിസ്ട്രേഷൻ സൗജന്യമാണ്. സഹായം യോഗ്യതയ്ക്ക് വിധേയമാണ്. ജോലി ഉറപ്പില്ല. പ്രൊഫൈൽ പരിശോധനയ്ക്കും അനുയോജ്യമായ ജോലി കണ്ടെത്താനുള്ള സഹായത്തിനുമായി എസ്‌ജെപി കേരളം വിവരങ്ങളും നൽകിയ റെസ്യൂമെയും സൂക്ഷിക്കുന്നു. ഇമെയിലും ഫോണും മുമ്പ് ഉപയോഗിച്ചിട്ടുണ്ടോ എന്ന് പരിശോധിക്കും. ഐഡി രഹസ്യമായി സൂക്ഷിക്കുക.",
+                  "Registration is free. Support depends on eligibility and does not guarantee a job. SJPP Kerala stores your details and optional resume for profile review, skill matching and placement support. Your email and phone are checked for duplicates. Keep your registration ID private.|രജിസ്ട്രേഷൻ സൗജന്യമാണ്. സഹായം യോഗ്യതയ്ക്ക് വിധേയമാണ്. ജോലി ഉറപ്പില്ല. പ്രൊഫൈൽ പരിശോധനയ്ക്കും അനുയോജ്യമായ ജോലി കണ്ടെത്താനുള്ള സഹായത്തിനുമായി എസ്‌ജെപിപി കേരളം വിവരങ്ങളും നൽകിയ റെസ്യൂമെയും സൂക്ഷിക്കുന്നു. ഇമെയിലും ഫോണും മുമ്പ് ഉപയോഗിച്ചിട്ടുണ്ടോ എന്ന് പരിശോധിക്കും. ഐഡി രഹസ്യമായി സൂക്ഷിക്കുക.",
                 )}
               </p>
             </details>

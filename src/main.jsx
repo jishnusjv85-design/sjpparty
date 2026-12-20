@@ -117,7 +117,7 @@ function App() {
   }
   function notice() {
     return t(
-      "Independent information service. SJP does not process government scheme applications or guarantee approval. Confirm current rules with the official provider. Never share an OTP or PIN with anyone.|സ്വതന്ത്ര വിവരസേവനം. എസ്‌ജെപി സർക്കാർ പദ്ധതികളുടെ അപേക്ഷകൾ സ്വീകരിക്കുകയോ അംഗീകാരം ഉറപ്പ് നൽകുകയോ ചെയ്യുന്നില്ല. നിലവിലെ വ്യവസ്ഥകൾ ഔദ്യോഗികമായി ഉറപ്പാക്കുക. ഒടിപിയോ പിൻ നമ്പറോ ആരോടും പറയരുത്.",
+      "Independent information service. SJPP does not process government scheme applications or guarantee approval. Confirm current rules with the official provider. Never share an OTP or PIN with anyone.|സ്വതന്ത്ര വിവരസേവനം. എസ്‌ജെപിപി സർക്കാർ പദ്ധതികളുടെ അപേക്ഷകൾ സ്വീകരിക്കുകയോ അംഗീകാരം ഉറപ്പ് നൽകുകയോ ചെയ്യുന്നില്ല. നിലവിലെ വ്യവസ്ഥകൾ ഔദ്യോഗികമായി ഉറപ്പാക്കുക. ഒടിപിയോ പിൻ നമ്പറോ ആരോടും പറയരുത്.",
     );
   }
 
@@ -189,7 +189,7 @@ function App() {
               />
             </svg>
             <span>
-              {t("Sadharan Janatha Party|സാധാരണ ജനതാ പാർട്ടി")}
+              {t("Sadharan Janatha Parivar Party|സാധാരണ ജനതാ പരിവാർ പാർട്ടി")}
               <small>{t("KERALA|കേരളം")}</small>
             </span>
           </button>
@@ -197,7 +197,7 @@ function App() {
             <button onClick={() => browse(false)}>
               {t("Schemes|പദ്ധതികൾ")}
             </button>
-            <button onClick={() => about()}>{t("About SJP|എസ്‌ജെപി")}</button>
+            <button onClick={() => about()}>{t("About SJPP|എസ്‌ജെപിപി")}</button>
             <button onClick={() => browse(true)}>
               {mark} {t("Saved|സൂക്ഷിച്ചവ")}{" "}
               <span id="count">{stars.length || ""}</span>
@@ -291,14 +291,14 @@ function App() {
       <footer>
         <div className="wrap">
           <b>
-            {t("Sadharan Janatha Party · Kerala|സാധാരണ ജനതാ പാർട്ടി · കേരളം")}
+            {t("Sadharan Janatha Parivar Party · Kerala|സാധാരണ ജനതാ പരിവാർ പാർട്ടി · കേരളം")}
           </b>
           <p>{notice()}</p>
         </div>
       </footer>
       {detail !== null && (
         <Dialog
-          label={d ? badge(detail) : "SJP · Kerala"}
+          label={d ? badge(detail) : "SJPP · Kerala"}
           close={t("Close|അടയ്ക്കുക")}
           onClose={() => setDetail(null)}
         >
@@ -329,10 +329,10 @@ function App() {
             </>
           ) : (
             <>
-              <h2>{t("Sadharan Janatha Party|സാധാരണ ജനതാ പാർട്ടി")}</h2>
+              <h2>{t("Sadharan Janatha Parivar Party|സാധാരണ ജനതാ പരിവാർ പാർട്ടി")}</h2>
               <p>
                 {t(
-                  "SJP Kerala is independent of other political parties. We explain central government schemes in Malayalam and English. This is a party initiative, not a government portal. Bookmarks stay in your browser.|എസ്‌ജെപി കേരളം മറ്റ് രാഷ്ട്രീയ പാർട്ടികളിൽ നിന്ന് സ്വതന്ത്രമാണ്. കേന്ദ്ര പദ്ധതികൾ മലയാളത്തിലും ഇംഗ്ലീഷിലും വിശദീകരിക്കുന്ന ഈ പാർട്ടി സംരംഭം സർക്കാർ പോർട്ടൽ അല്ല. ബുക്ക്മാർക്കുകൾ നിങ്ങളുടെ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കുന്നു.",
+                  "SJPP Kerala is independent of other political parties. We explain central government schemes in Malayalam and English. This is a party initiative, not a government portal. Bookmarks stay in your browser.|എസ്‌ജെപിപി കേരളം മറ്റ് രാഷ്ട്രീയ പാർട്ടികളിൽ നിന്ന് സ്വതന്ത്രമാണ്. കേന്ദ്ര പദ്ധതികൾ മലയാളത്തിലും ഇംഗ്ലീഷിലും വിശദീകരിക്കുന്ന ഈ പാർട്ടി സംരംഭം സർക്കാർ പോർട്ടൽ അല്ല. ബുക്ക്മാർക്കുകൾ നിങ്ങളുടെ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കുന്നു.",
                 )}
               </p>
               <p>{notice()}</p>

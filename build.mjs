@@ -6,7 +6,7 @@ for (const f of fs.readdirSync("dist/client", { recursive: true })) {
     js: "text/javascript",
     css: "text/css",
     html: "text/html",
-    webp: "image/webp",
+    jpg: "image/jpeg",
   }[f.split(".").pop()];
   if (type)
     assets["/" + f] = [type, fs.readFileSync("dist/client/" + f, "base64")];

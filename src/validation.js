@@ -21,6 +21,11 @@ export const emailOK = (s) =>
 export const phoneOK = (s) => /^\+91[6-9]\d{9}$/.test(s);
 export const today = () =>
   new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+export function adultCutoff(date = today()) {
+  const year = Number(date.slice(0, 4)) - 18;
+  const md = date.slice(4);
+  return year + (md === "-02-29" ? "-02-28" : md);
+}
 export async function invalid(raw, file) {
   const v = normalize(raw);
   const text = (s, n) =>
@@ -40,7 +45,7 @@ export async function invalid(raw, file) {
     !Number.isFinite(Date.parse(v.dob)) ||
     new Date(v.dob).toISOString().slice(0, 10) !== v.dob ||
     v.dob < "1900-01-01" ||
-    v.dob >= today()
+    v.dob > adultCutoff()
   )
     return "dob";
   if (!districts.some((x) => x.split("|")[0] === v.district)) return "district";

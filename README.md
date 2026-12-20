@@ -34,3 +34,4 @@ Hero photograph from [Pexels](https://www.pexels.com/photo/1205651/).
 - [Pexels 266896](https://www.pexels.com/photo/266896/)
 - [Pexels 3768131](https://www.pexels.com/photo/3768131/)
 - [Pexels 585419](https://www.pexels.com/photo/585419/)
+- [Pexels classroom photograph](https://www.pexels.com/photo/5905445/)

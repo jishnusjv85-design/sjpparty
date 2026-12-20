@@ -119,7 +119,7 @@ export default function Login({ t }) {
                     "Registered|രജിസ്റ്റർ ചെയ്തു",
                     "Profile Review|പ്രൊഫൈൽ പരിശോധന",
                     "Skill Matching|കഴിവിന് യോജിച്ച ജോലി കണ്ടെത്തൽ",
-                    "Placement Support (Month 6)|ജോലിക്കുള്ള സഹായം (ആറാം മാസം)",
+                    "Placement Support|ജോലി കണ്ടെത്താനുള്ള സഹായം",
                   ][stage],
                 )}
               </strong>

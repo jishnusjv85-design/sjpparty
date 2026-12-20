@@ -5,13 +5,13 @@ import {
   invalid,
   emailOK,
   phoneOK,
-  today,
+  adultCutoff,
 } from "./validation";
 const fields = {
   name: "Full name|പൂർണ്ണ പേര്",
   email: "Email|ഇമെയിൽ",
   phone: "Mobile|മൊബൈൽ",
-  dob: "Date of birth|ജനനത്തീയതി",
+  dob: "Date of birth (18+)|ജനനത്തീയതി (18+)",
   district: "District|ജില്ല",
   qualification: "Qualification|വിദ്യാഭ്യാസ യോഗ്യത",
   skills: "Skills / job interest|കഴിവുകൾ / ജോലി താൽപര്യങ്ങൾ",
@@ -20,9 +20,10 @@ const errors = {
   name: "Enter your full name using letters.|പൂർണ്ണ പേര് അക്ഷരങ്ങളിൽ നൽകുക.",
   email: "Enter a valid email address.|ശരിയായ ഇമെയിൽ വിലാസം നൽകുക.",
   phone: "Enter a 10-digit Indian mobile number.|10 അക്ക ഇന്ത്യൻ മൊബൈൽ നമ്പർ നൽകുക.",
-  dob: "Enter a valid date of birth before today.|ഇന്നിന് മുമ്പുള്ള ശരിയായ ജനനത്തീയതി നൽകുക.",
+  dob: "Enter a valid date of birth. You must be at least 18 to register.|ശരിയായ ജനനത്തീയതി നൽകുക. രജിസ്റ്റർ ചെയ്യാൻ 18 വയസ്സ് പൂർത്തിയായിരിക്കണം.",
   district: "Select your district.|ജില്ല തിരഞ്ഞെടുക്കുക.",
-  qualification: "Enter your qualification.|യോഗ്യത നൽകുക.",
+  qualification:
+    "Enter your qualification or type “None”.|യോഗ്യത നൽകുക അല്ലെങ്കിൽ “ഇല്ല” എന്ന് എഴുതുക.",
   skills:
     "Describe your skills or the job you want.|നിങ്ങളുടെ കഴിവുകളോ ആഗ്രഹിക്കുന്ന ജോലിയോ വിവരിക്കുക.",
   resume: "Choose a valid PDF up to 2 MB.|2 MB വരെയുള്ള ശരിയായ PDF തിരഞ്ഞെടുക്കുക.",
@@ -35,8 +36,10 @@ const errors = {
   offline:
     "Service unavailable. Please try again.|സേവനം ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക.",
 };
-const label = "EMPLOYMENT PROGRAM|തൊഴിൽ പദ്ധതി";
-const register = "Register Now|ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക";
+export const policy =
+  "Registration is free. Support depends on eligibility and does not guarantee a job. SJPP Kerala stores your details and optional resume for profile review, skill matching and placement support. Your email and phone are checked for duplicates. Keep your registration ID private.|രജിസ്ട്രേഷൻ സൗജന്യമാണ്. സഹായം യോഗ്യതയ്ക്ക് വിധേയമാണ്. ജോലി ഉറപ്പില്ല. പ്രൊഫൈൽ പരിശോധനയ്ക്കും അനുയോജ്യമായ ജോലി കണ്ടെത്താനുള്ള സഹായത്തിനുമായി എസ്‌ജെപിപി കേരളം വിവരങ്ങളും നൽകിയ റെസ്യൂമെയും സൂക്ഷിക്കുന്നു. ഇമെയിലും ഫോണും മുമ്പ് ഉപയോഗിച്ചിട്ടുണ്ടോ എന്ന് പരിശോധിക്കും. ഐഡി രഹസ്യമായി സൂക്ഷിക്കുക.";
+const label = "EMPLOYMENT PROGRAM · 18+|തൊഴിൽ പദ്ധതി · 18+";
+const register = "Register for Free|സൗജന്യമായി രജിസ്റ്റർ ചെയ്യൂ";
 const status = "Check status|നില പരിശോധിക്കുക";
 const idLabel = "Registration ID|രജിസ്ട്രേഷൻ ഐഡി";
 export async function request(path, data, signal) {
@@ -58,34 +61,21 @@ export function Employment({ t, Dialog }) {
   const [mode, set] = useState(null);
   return (
     <>
-      <section className="hero">
+      <section className="hero" id="employment">
         <div className="wrap">
           <div className="intro">
             <div className="eyebrow">{t(label)}</div>
             <h1>
-              <span className="saffron">
-                {t("Register Today.|ഇന്ന് രജിസ്റ്റർ ചെയ്യൂ.")}
-              </span>
+              <span className="saffron">{t("No Degree?|ഡിഗ്രിയില്ലേ?")}</span>
               <br />
-              <span className="white">
-                {t("Build Your Career|തൊഴിൽജീവിതം കെട്ടിപ്പടുക്കൂ")}
-              </span>{" "}
-              <em>{t("in Kerala.|കേരളത്തിൽ.")}</em>
+              <span className="white">{t("No Problem.|സാരമില്ല.")}</span>{" "}
+              <em>{t("Find Your Fit.|ചേരുന്ന ജോലി തേടാം.")}</em>
             </h1>
             <p>
               {t(
-                "Join the SJPP Kerala Employment Program. Register once, get career guidance and job placement support within 6 months.|എസ്‌ജെപിപി കേരള തൊഴിൽ പദ്ധതിയിൽ ചേരൂ. ഒരിക്കൽ രജിസ്റ്റർ ചെയ്യൂ, 6 മാസത്തിനുള്ളിൽ കരിയർ മാർഗനിർദേശവും ജോലി കണ്ടെത്താനുള്ള സഹായവും നേടൂ.",
+                "Still studying or looking for your first job? Anyone 18+ can register. No formal education or experience required. SJPP Kerala offers career guidance based on your skills, interests and qualifications, with the goal of helping you find work within 6 to 12 months.|പഠിക്കുകയാണോ? ആദ്യ ജോലി തേടുകയാണോ? 18 വയസ്സ് തികഞ്ഞ ആർക്കും രജിസ്റ്റർ ചെയ്യാം. ഔപചാരിക വിദ്യാഭ്യാസമോ പ്രവൃത്തിപരിചയമോ നിർബന്ധമില്ല. നിങ്ങളുടെ കഴിവും താൽപര്യവും യോഗ്യതയും അനുസരിച്ച് മാർഗനിർദേശം നൽകി 6 മുതൽ 12 മാസത്തിനുള്ളിൽ ജോലി കണ്ടെത്താൻ സഹായിക്കുകയാണ് എസ്‌ജെപിപി കേരളയുടെ ലക്ഷ്യം.",
               )}
             </p>
-            <div className="points">
-              {[
-                "Free registration|സൗജന്യ രജിസ്ട്രേഷൻ",
-                "Verified by email and phone|ഇമെയിലും ഫോണും വഴി സ്ഥിരീകരണം",
-                "6 months of support|6 മാസത്തെ പിന്തുണ",
-              ].map((x) => (
-                <span key={x}>{t(x)}</span>
-              ))}
-            </div>
             <div className="actions">
               <button className="primary" onClick={() => set("register")}>
                 {t(register)} →
@@ -98,7 +88,7 @@ export function Employment({ t, Dialog }) {
             </div>
             <small>
               {t(
-                "Placement support is subject to eligibility and program terms.|ജോലി ലഭിക്കാനുള്ള പിന്തുണ യോഗ്യതയ്ക്കും പദ്ധതി നിബന്ധനകൾക്കും വിധേയമാണ്.",
+                "Program terms apply. Placement is not guaranteed.|പദ്ധതി നിബന്ധനകൾ ബാധകമാണ്. ജോലി ഉറപ്പുനൽകുന്നില്ല.",
               )}
             </small>
           </div>
@@ -194,7 +184,7 @@ function Registration({ mode, t }) {
             "Registered|രജിസ്റ്റർ ചെയ്തു",
             "Profile Review|പ്രൊഫൈൽ പരിശോധന",
             "Skill Matching|കഴിവിന് യോജിച്ച ജോലി കണ്ടെത്തൽ",
-            "Placement Support (Month 6)|ജോലിക്കുള്ള സഹായം (ആറാം മാസം)",
+            "Placement Support|ജോലി കണ്ടെത്താനുള്ള സഹായം",
           ].map((s, i) => (
             <li
               key={s}
@@ -246,6 +236,13 @@ function Registration({ mode, t }) {
             {Object.entries(fields).map(([name, title]) => (
               <label key={name} className={name === "skills" ? "wide" : ""}>
                 {t(title)}
+                {name === "qualification" && (
+                  <small style={{ display: "block" }}>
+                    {t(
+                      "No formal education? Enter “None”.|ഔപചാരിക വിദ്യാഭ്യാസമില്ലെങ്കിൽ “ഇല്ല” എന്ന് എഴുതുക.",
+                    )}
+                  </small>
+                )}
                 {name === "district" ? (
                   <select name={name} required>
                     <option value="">
@@ -276,7 +273,14 @@ function Registration({ mode, t }) {
                     type={{ dob: "date", email: "email" }[name] || "text"}
                     name={name}
                     required
-                    max={name === "dob" ? today() : undefined}
+                    placeholder={
+                      name === "qualification"
+                        ? t(
+                            "Student, ITI, degree or none|വിദ്യാർത്ഥി, ഐടിഐ, ബിരുദം, ഇല്ല",
+                          )
+                        : undefined
+                    }
+                    max={name === "dob" ? adultCutoff() : undefined}
                     maxLength={
                       { name: 120, email: 254, qualification: 150 }[name]
                     }
@@ -299,11 +303,7 @@ function Registration({ mode, t }) {
               <summary>
                 {t("Terms and Privacy Policy|നിബന്ധനകളും സ്വകാര്യതാ നയവും")}
               </summary>
-              <p>
-                {t(
-                  "Registration is free. Support depends on eligibility and does not guarantee a job. SJPP Kerala stores your details and optional resume for profile review, skill matching and placement support. Your email and phone are checked for duplicates. Keep your registration ID private.|രജിസ്ട്രേഷൻ സൗജന്യമാണ്. സഹായം യോഗ്യതയ്ക്ക് വിധേയമാണ്. ജോലി ഉറപ്പില്ല. പ്രൊഫൈൽ പരിശോധനയ്ക്കും അനുയോജ്യമായ ജോലി കണ്ടെത്താനുള്ള സഹായത്തിനുമായി എസ്‌ജെപിപി കേരളം വിവരങ്ങളും നൽകിയ റെസ്യൂമെയും സൂക്ഷിക്കുന്നു. ഇമെയിലും ഫോണും മുമ്പ് ഉപയോഗിച്ചിട്ടുണ്ടോ എന്ന് പരിശോധിക്കും. ഐഡി രഹസ്യമായി സൂക്ഷിക്കുക.",
-                )}
-              </p>
+              <p>{t(policy)}</p>
             </details>
             <label className="wide consent">
               <input type="checkbox" name="agree" required value="yes" />

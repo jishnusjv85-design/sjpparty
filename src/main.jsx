@@ -2,7 +2,7 @@ import Login from "./Login";
 const pictures = [
   264636, 3184165, 1595104, 106399, 4386466, 8106674, 266896, 3768131, 585419,
 ];
-import { Employment } from "./Employment";
+import { Employment, policy } from "./Employment";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { data, categories } from "./data";
@@ -61,6 +61,7 @@ function read(key, fallback) {
   }
 }
 function App() {
+  const [showPolicy, setPolicy] = useState(false);
   const [ml, setMl] = useState(() => (Number(read("lang", 0)) === 1 ? 1 : 0));
   const [stars, setStars] = useState(() => read("stars", []));
   const [cat, setCat] = useState(0),
@@ -213,21 +214,39 @@ function App() {
               <span id="count">{stars.length || ""}</span>
             </button>
           </nav>
-          <div className="lang">
-            {["English", "മലയാളം"].map((l, i) => (
-              <button
-                className={ml == i ? "active" : ""}
-                key={i}
-                onClick={() => setMl(i)}
-              >
-                {l}
-              </button>
-            ))}
+          <div className="tools">
+            <Login t={t} />
+            <button
+              type="button"
+              className="switchLang"
+              aria-label={ml ? "Switch to English" : "മലയാളത്തിലേക്ക് മാറുക"}
+              title={ml ? "English" : "മലയാളം"}
+              onClick={() => setMl(ml ? 0 : 1)}
+            >
+              {ml ? "E" : "M"}
+            </button>
           </div>
-          <Login t={t} />
         </header>
       </div>
       <Employment t={t} Dialog={Dialog} />
+      <section
+        id="students"
+        className="wrap students"
+        aria-labelledby="student-title"
+      >
+        <img src="/classroom.jpg" alt="" loading="lazy" />
+        <div>
+          <div className="eyebrow">{t("SJPP KERALA|എസ്‌ജെപിപി കേരളം")}</div>
+          <h2 id="student-title">
+            {t("Student Welfare Program|വിദ്യാർത്ഥി ക്ഷേമ പദ്ധതി")}
+          </h2>
+          <p>
+            {t(
+              "For students aged 10–18. This program is separate from employment registration.|10 മുതൽ 18 വയസ്സുവരെയുള്ള വിദ്യാർത്ഥികൾക്കുള്ള പദ്ധതിയാണിത്. ഇതിന് തൊഴിൽ പദ്ധതിയിൽ രജിസ്റ്റർ ചെയ്യേണ്ടതില്ല.",
+            )}
+          </p>
+        </div>
+      </section>
       <main className="wrap" id="guides">
         <div className="row">
           <h2>
@@ -299,16 +318,84 @@ function App() {
           </a>
         </aside>
       </main>
+      <a
+        className="wa"
+        href="https://wa.me/918075005115"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("Chat with SJPP on WhatsApp|വാട്സ്ആപ്പിൽ ബന്ധപ്പെടുക")}
+      >
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M5 23A13 13 0 1 1 10 27L3 29Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <path
+            fill="currentColor"
+            d="M11 8c-1 0-3 2-3 4 0 4 7 12 13 12 2 0 4-2 4-4l-5-2-2 2q-4-2-6-6l2-2-2-4Z"
+          />
+        </svg>
+      </a>
       <footer>
         <div className="wrap">
-          <b>
-            {t(
-              "Sadharan Janatha Parivar Party · Kerala|സാധാരണ ജനതാ പരിവാർ പാർട്ടി · കേരളം",
-            )}
-          </b>
-          <p>{notice()}</p>
+          <div className="footerGrid">
+            <div>
+              <strong>
+                {t(
+                  "Sadharan Janatha Parivar Party · Kerala|സാധാരണ ജനതാ പരിവാർ പാർട്ടി · കേരളം",
+                )}
+              </strong>
+              <p>{notice()}</p>
+            </div>
+            <div>
+              <strong>{t("Quick links|പ്രധാന ലിങ്കുകൾ")}</strong>
+              <a href="#employment">{t("Employment Program|തൊഴിൽ പദ്ധതി")}</a>
+              <a href="#students">
+                {t("Student Welfare Program|വിദ്യാർത്ഥി ക്ഷേമ പദ്ധതി")}
+              </a>
+              <button onClick={() => browse(false)}>
+                {t("Government schemes|സർക്കാർ പദ്ധതികൾ")}
+              </button>
+              <button onClick={about}>
+                {t("About SJPP|എസ്‌ജെപിപിയെ കുറിച്ച്")}
+              </button>
+            </div>
+            <div>
+              <strong>{t("Contact us|ബന്ധപ്പെടുക")}</strong>
+              <a
+                href="https://wa.me/918075005115"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp ↗<br />
+                +91 80750 05115
+              </a>
+              <button onClick={() => setPolicy(true)}>
+                {t("Terms and Privacy Policy|നിബന്ധനകളും സ്വകാര്യതാ നയവും")}
+              </button>
+            </div>
+          </div>
+          <div className="copyright">
+            <span>
+              © {new Date().getFullYear()} SJPP Kerala.{" "}
+              {t("All rights reserved.|എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.")}
+            </span>
+            <a href="#top">{t("Back to top|മുകളിലേക്ക്")} ↑</a>
+          </div>
         </div>
       </footer>
+      {showPolicy && (
+        <Dialog
+          label={t("Employment Program|തൊഴിൽ പദ്ധതി")}
+          close={t("Close|അടയ്ക്കുക")}
+          onClose={() => setPolicy(false)}
+        >
+          <h2>{t("Terms and Privacy Policy|നിബന്ധനകളും സ്വകാര്യതാ നയവും")}</h2>
+          <p>{t(policy)}</p>
+        </Dialog>
+      )}
       {detail !== null && (
         <Dialog
           label={d ? badge(detail) : "SJPP · Kerala"}

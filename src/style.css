@@ -739,3 +739,148 @@ header {
 .intro h1 .saffron + br {
   display: none;
 }
+.students {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: stretch;
+  background: #eaf2e8;
+  border: 1px solid #d7e5dc;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.students img {
+  width: 100%;
+  height: 100%;
+  max-height: 240px;
+  object-fit: cover;
+}
+.students > div {
+  align-self: center;
+  padding: 26px 32px;
+}
+.students h2 {
+  margin-top: 12px;
+}
+.students p {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .students {
+    grid-template-columns: 1fr;
+  }
+  .students img {
+    height: 150px;
+  }
+  .students > div {
+    padding: 20px;
+  }
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.switchLang {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #adc7b9;
+  border-radius: 50%;
+  background: #edf5ef;
+  font-weight: 700;
+}
+.switchLang:hover {
+  color: white;
+  background: #125442;
+}
+.wa {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  right: 18px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #10874b;
+  display: grid;
+  place-items: center;
+  color: white;
+  box-shadow: 0 4px 14px #153f3440;
+  border: 2px solid white;
+  z-index: 6;
+}
+.wa:hover {
+  color: white;
+  background: #076534;
+}
+.wa svg {
+  width: 33px;
+  height: 33px;
+}
+.footerGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+.footerGrid strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+.footerGrid :is(a, button) {
+  display: block;
+  text-align: left;
+  margin: 8px 0;
+  color: #e4efe8;
+  font-size: 14px;
+}
+footer :is(a, button):hover {
+  color: #ffbe78;
+  text-decoration: underline;
+}
+.copyright {
+  border-top: 1px solid #ffffff35;
+  padding: 20px 72px 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  header .tools {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 6px;
+  }
+  header .brand {
+    grid-row: 1;
+    max-width: 100%;
+  }
+  header nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: space-between;
+  }
+  .switchLang {
+    width: 35px;
+    height: 35px;
+  }
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .wa {
+    width: 48px;
+    height: 48px;
+    right: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .login > .primary svg {
+    display: none;
+  }
+  header .brand svg {
+    width: 28px;
+  }
+}

@@ -53,6 +53,18 @@ for (const b of ["wrong", "%PDF-" + "a".repeat(2097152) + "%%EOF"])
     ).status,
     400,
   );
+const { adultCutoff } = await import("./src/validation.js");
+assert.equal(adultCutoff("2024-02-29"), "2006-02-28");
+const cutoff = adultCutoff();
+const minor = new Date(Date.parse(cutoff) + 86400000)
+  .toISOString()
+  .slice(0, 10);
+assert.equal(
+  (await (await post("register", { ...sample, dob: minor })).json()).error,
+  "dob",
+);
+sample.dob = cutoff;
+sample.qualification = "None";
 const r = await post("register", {
   ...sample,
   resume: new File(["%PDF-1.7\n%%EOF"], "a.pdf", { type: "application/pdf" }),
